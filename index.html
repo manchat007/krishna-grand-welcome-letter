@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krishna Grand Welcome Letter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Marcellus&display=swap">
+<style>
+:root{--navy:#0e1f43;--pale:#f2f5fa;--muted:#4f5b73;--err:#a3212b;
+  --head:Marcellus,Georgia,serif;--body:"Albert Sans",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--navy);font:400 16px/1.5 var(--body)}
+.top{background:var(--navy);color:#fff;padding:20px clamp(16px,4vw,48px);display:flex;align-items:center;gap:20px}
+.top svg{height:60px;width:auto;flex:none}
+h1{font:400 28px/1.15 var(--head);margin:0;text-wrap:balance}
+main{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);max-width:1240px;margin:0 auto;gap:clamp(24px,4vw,56px);padding:32px clamp(16px,4vw,48px) 48px;align-items:start}
+form{display:grid;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.field{display:grid;gap:6px;min-width:0}
+label{font-weight:600;font-size:14px}
+label span{font-weight:400;color:var(--muted)}
+input,select{width:100%;height:46px;padding:0 12px;font:400 16px var(--body);color:var(--navy);background:#fff;border:1px solid #7f8ba3;border-radius:2px}
+input::placeholder{color:#667189}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+[aria-invalid=true]{border:2px solid var(--err)}
+.err{color:var(--err);font-size:14px;font-weight:600}
+.err:empty{display:none}
+button{height:52px;border:0;border-radius:2px;background:var(--navy);color:#fff;font:400 19px var(--head);cursor:pointer}
+button:hover{background:#1c3568}
+button:disabled{opacity:.65;cursor:progress}
+#status{margin:0;font-size:14px;min-height:21px}
+canvas{display:block;width:100%;max-width:720px;margin:0 auto;height:auto;background:#fff;box-shadow:0 2px 14px #0e1f4329}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg viewBox="0 0 84 80" role="img" aria-label="Omni Infra" fill="#fff"><path d="M26.6804 36.3044H20.9361C20.4267 36.3044 20.0137 36.7122 20.0137 37.2152V42.8868C20.0137 43.3898 20.4267 43.7976 20.9361 43.7976H26.6804C27.1898 43.7976 27.6028 43.3898 27.6028 42.8868V37.2152C27.6028 36.7122 27.1898 36.3044 26.6804 36.3044Z"/><path d="M67.4737 48.7745L63.9745 54L23.8072 27.7795L9.29007 49.4576L4 46.0049L22.014 19.1013L67.4737 48.7745Z"/><path d="M73.7379 39.225L70.2387 44.4482L30.0713 18.2277L15.5542 39.9081L10.2642 36.4554L28.2782 9.5495L73.7379 39.225Z"/><path d="M80.0001 29.6732L76.5032 34.8987L36.3335 8.6782L21.8188 30.3586L16.5264 26.9036L34.5427 0L80.0001 29.6732Z"/><path d="M0.744 66.232C0.744 64.888 1.088 63.848 1.776 63.112C2.464 62.376 3.456 62.008 4.752 62.008C6.048 62.008 7.04 62.376 7.728 63.112C8.416 63.848 8.76 64.888 8.76 66.232V74.968C8.76 76.312 8.416 77.352 7.728 78.088C7.04 78.824 6.048 79.192 4.752 79.192C3.456 79.192 2.464 78.824 1.776 78.088C1.088 77.352 0.744 76.312 0.744 74.968V66.232ZM3.384 75.136C3.384 76.24 3.84 76.792 4.752 76.792C5.664 76.792 6.12 76.24 6.12 75.136V66.064C6.12 64.96 5.664 64.408 4.752 64.408C3.84 64.408 3.384 64.96 3.384 66.064V75.136ZM17.8676 62.2H21.5396V79H19.0436V66.952L17.2196 79H14.7236L12.7556 67.12V79H10.4516V62.2H14.1236L16.0676 74.128L17.8676 62.2ZM25.812 79H23.436V62.2H26.748L29.46 72.256V62.2H31.812V79H29.1L25.812 66.832V79ZM36.3422 62.2V79H33.7022V62.2H36.3422ZM44.6391 62.2V79H41.9991V62.2H44.6391ZM48.9214 79H46.5454V62.2H49.8574L52.5694 72.256V62.2H54.9214V79H52.2094L48.9214 66.832V79ZM62.8596 69.664V72.064H59.4516V79H56.8116V62.2H63.7956V64.6H59.4516V69.664H62.8596ZM70.5816 79C70.4856 78.728 70.4216 78.472 70.3896 78.232C70.3576 77.992 70.3416 77.56 70.3416 76.936V74.296C70.3416 73.528 70.2056 72.984 69.9336 72.664C69.6616 72.328 69.2216 72.16 68.6136 72.16H67.7016V79H65.0616V62.2H69.0456C70.4056 62.2 71.3976 62.52 72.0216 63.16C72.6456 63.784 72.9576 64.752 72.9576 66.064V67.384C72.9576 69.112 72.3816 70.248 71.2296 70.792C71.8536 71.048 72.3016 71.48 72.5736 72.088C72.8456 72.68 72.9816 73.44 72.9816 74.368V76.96C72.9816 77.44 72.9976 77.832 73.0296 78.136C73.0616 78.424 73.1416 78.712 73.2696 79H70.5816ZM67.7016 69.76H68.7336C69.2616 69.76 69.6536 69.624 69.9096 69.352C70.1816 69.08 70.3176 68.624 70.3176 67.984V66.328C70.3176 65.72 70.2056 65.28 69.9816 65.008C69.7736 64.736 69.4376 64.6 68.9736 64.6H67.7016V69.76ZM80.5978 79L80.1418 75.952H76.9018L76.4458 79H74.0218L76.7098 62.2H80.5738L83.2618 79H80.5978ZM79.7818 73.672L78.5098 65.176L77.2378 73.672H79.7818Z"/></svg>
+  <h1>Krishna Grand welcome letter</h1>
+</header>
+<main>
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="customer">Customer name</label>
+      <input id="customer" maxlength="80" autocomplete="off" placeholder="e.g. Mr. Rajesh Sharma" aria-describedby="customer-err">
+      <div class="err" id="customer-err"></div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="type">Property type</label>
+        <select id="type" aria-describedby="type-err">
+          <option value="">Select</option><option>Villa</option><option>Plot</option><option>Shop</option>
+        </select>
+        <div class="err" id="type-err"></div>
+      </div>
+      <div class="field">
+        <label for="number" id="number-label">Number</label>
+        <input id="number" maxlength="20" autocomplete="off" placeholder="e.g. A-12" aria-describedby="number-err">
+        <div class="err" id="number-err"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="date">Letter date</label>
+      <input id="date" type="date" aria-describedby="date-err">
+      <div class="err" id="date-err"></div>
+    </div>
+    <div class="field">
+      <label for="signer">Undersigned name</label>
+      <input id="signer" maxlength="60" autocomplete="off" placeholder="Who is signing this letter" aria-describedby="signer-err">
+      <div class="err" id="signer-err"></div>
+    </div>
+    <div class="field">
+      <label for="role">Designation <span>(optional)</span></label>
+      <input id="role" maxlength="60" autocomplete="off" placeholder="e.g. Sales Manager">
+    </div>
+    <div class="field">
+      <label for="phone">Contact number <span>(optional)</span></label>
+      <input id="phone" type="tel" maxlength="30" autocomplete="off" placeholder="Shown in the letter for questions">
+    </div>
+    <button id="download" type="submit">Download PDF</button>
+    <p id="status" role="status"></p>
+  </form>
+  <canvas id="preview" role="img" aria-label="Letter preview"></canvas>
+</main>
+<script>
+'use strict';
+const LOGO = ["M26.6804 36.3044H20.9361C20.4267 36.3044 20.0137 36.7122 20.0137 37.2152V42.8868C20.0137 43.3898 20.4267 43.7976 20.9361 43.7976H26.6804C27.1898 43.7976 27.6028 43.3898 27.6028 42.8868V37.2152C27.6028 36.7122 27.1898 36.3044 26.6804 36.3044Z", "M67.4737 48.7745L63.9745 54L23.8072 27.7795L9.29007 49.4576L4 46.0049L22.014 19.1013L67.4737 48.7745Z", "M73.7379 39.225L70.2387 44.4482L30.0713 18.2277L15.5542 39.9081L10.2642 36.4554L28.2782 9.5495L73.7379 39.225Z", "M80.0001 29.6732L76.5032 34.8987L36.3335 8.6782L21.8188 30.3586L16.5264 26.9036L34.5427 0L80.0001 29.6732Z", "M0.744 66.232C0.744 64.888 1.088 63.848 1.776 63.112C2.464 62.376 3.456 62.008 4.752 62.008C6.048 62.008 7.04 62.376 7.728 63.112C8.416 63.848 8.76 64.888 8.76 66.232V74.968C8.76 76.312 8.416 77.352 7.728 78.088C7.04 78.824 6.048 79.192 4.752 79.192C3.456 79.192 2.464 78.824 1.776 78.088C1.088 77.352 0.744 76.312 0.744 74.968V66.232ZM3.384 75.136C3.384 76.24 3.84 76.792 4.752 76.792C5.664 76.792 6.12 76.24 6.12 75.136V66.064C6.12 64.96 5.664 64.408 4.752 64.408C3.84 64.408 3.384 64.96 3.384 66.064V75.136ZM17.8676 62.2H21.5396V79H19.0436V66.952L17.2196 79H14.7236L12.7556 67.12V79H10.4516V62.2H14.1236L16.0676 74.128L17.8676 62.2ZM25.812 79H23.436V62.2H26.748L29.46 72.256V62.2H31.812V79H29.1L25.812 66.832V79ZM36.3422 62.2V79H33.7022V62.2H36.3422ZM44.6391 62.2V79H41.9991V62.2H44.6391ZM48.9214 79H46.5454V62.2H49.8574L52.5694 72.256V62.2H54.9214V79H52.2094L48.9214 66.832V79ZM62.8596 69.664V72.064H59.4516V79H56.8116V62.2H63.7956V64.6H59.4516V69.664H62.8596ZM70.5816 79C70.4856 78.728 70.4216 78.472 70.3896 78.232C70.3576 77.992 70.3416 77.56 70.3416 76.936V74.296C70.3416 73.528 70.2056 72.984 69.9336 72.664C69.6616 72.328 69.2216 72.16 68.6136 72.16H67.7016V79H65.0616V62.2H69.0456C70.4056 62.2 71.3976 62.52 72.0216 63.16C72.6456 63.784 72.9576 64.752 72.9576 66.064V67.384C72.9576 69.112 72.3816 70.248 71.2296 70.792C71.8536 71.048 72.3016 71.48 72.5736 72.088C72.8456 72.68 72.9816 73.44 72.9816 74.368V76.96C72.9816 77.44 72.9976 77.832 73.0296 78.136C73.0616 78.424 73.1416 78.712 73.2696 79H70.5816ZM67.7016 69.76H68.7336C69.2616 69.76 69.6536 69.624 69.9096 69.352C70.1816 69.08 70.3176 68.624 70.3176 67.984V66.328C70.3176 65.72 70.2056 65.28 69.9816 65.008C69.7736 64.736 69.4376 64.6 68.9736 64.6H67.7016V69.76ZM80.5978 79L80.1418 75.952H76.9018L76.4458 79H74.0218L76.7098 62.2H80.5738L83.2618 79H80.5978ZM79.7818 73.672L78.5098 65.176L77.2378 73.672H79.7818Z"];
+const $ = id => document.getElementById(id);
+const FIELDS = ['customer','type','number','date','signer','role','phone'];
+const REQUIRED = {customer:'Enter the customer name', type:'Select a type', number:'Enter the number', date:'Choose a date', signer:'Enter the name of the person signing'};
+const SAVED = ['signer','role','phone'];           // remembered on this device only
+const W = 595.28, H = 841.89, M = 56;              // A4 in points
+const NAVY='#0e1f43', LINE='#b9c3d6', MUTED='#4f5b73', TEXT='#263149';
+const HEAD='Marcellus,Georgia,serif', BODY='"Albert Sans",Arial,sans-serif';
+
+// ---- Letter wording: edit here ----
+const ABOUT = {
+  Villa:'A home is where a family\u2019s everyday life takes shape. We are honoured that you have chosen to make yours at Krishna Grand, and we wish you many happy years here.',
+  Plot:'A plot is the beginning of something you will build your own way. We are honoured that you have chosen to begin at Krishna Grand, and we look forward to seeing your plans take shape.',
+  Shop:'A shop brings a neighbourhood to life. We are honoured that yours will be part of Krishna Grand, and we wish your business every success here.'
+};
+const paragraphs = d => [
+  `Thank you for choosing Krishna Grand. We are delighted to welcome you on your new booking of ${d.type||'[Property type]'} No. ${d.number||'[number]'}.`,
+  ABOUT[d.type] || 'We are honoured that you have chosen to be part of Krishna Grand.',
+  'Omni Infra Heights is guided by careful planning, attention to detail and integrity. You can expect the same from us at every step.',
+  (d.phone ? `If you have any questions, please call us on ${d.phone}.` : 'If you have any questions, please get in touch with our team.') +
+    ' We will be glad to help. Once again, a very warm welcome to the Krishna Grand family.'
+];
+// Infographic: icon, fact, note
+const GLANCE = [
+  ['plan','50 acres','One planned township'],
+  ['home','Live and work','Villas, plots and shops together'],
+  ['road','On the highway','Agra\u2013Gwalior Road']
+];
+// -----------------------------------
+
+const values = () => Object.fromEntries(FIELDS.map(f => [f, $(f).value.trim().replace(/\s+/g,' ')]));
+const longDate = v => { if(!v) return '[Date]'; const [y,m,d]=v.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); };
+
+/** Township scene for the header. The booked property type is drawn solid white. */
+function drawScene(c, G, type){
+  const shape=(sel,path,detail)=>{
+    c.fillStyle=sel?'#fff':NAVY; c.strokeStyle='#fff'; c.lineWidth=1; c.beginPath(); path(); c.fill(); c.stroke();
+    if(detail){ c.strokeStyle=sel?NAVY:'#fff'; c.fillStyle=sel?NAVY:'#fff'; c.lineWidth=.8; detail(); }
+  };
+  const box=(x,y,w,h)=>c.strokeRect(x,y,w,h);
+  const line=(...p)=>{ c.beginPath(); p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke(); };
+  const tree=(x,h)=>{ c.fillStyle=NAVY; c.strokeStyle='#fff'; c.lineWidth=.8;
+    c.beginPath(); c.moveTo(x,G-h); c.bezierCurveTo(x+h*.17,G-h*.6,x+h*.17,G-h*.16,x,G-h*.14); c.bezierCurveTo(x-h*.17,G-h*.16,x-h*.17,G-h*.6,x,G-h); c.fill(); c.stroke();
+    line([x,G],[x,G-h*.6]); };
+
+  // Rising sun behind the gateway
+  c.save(); c.beginPath(); c.rect(0,0,W,G); c.clip(); c.lineWidth=.6;
+  for(let r=84;r<=300;r+=12){ c.strokeStyle=`rgba(255,255,255,${(.30*(1-(r-84)/230)).toFixed(3)})`; c.beginPath(); c.arc(W/2,G,r,Math.PI,0); c.stroke(); }
+  c.restore();
+
+  [[190,44],[205,58],[391,58],[406,44],[46,34],[553,34]].forEach(t=>tree(...t));
+
+  // Shops
+  const s=type==='Shop', sx=60;
+  shape(s,()=>c.rect(sx,G-54,114,54),()=>{
+    line([sx,G-46],[sx+114,G-46]);
+    for(let i=0;i<3;i++){ const x=sx+6+i*35.5;
+      box(x,G-24,31,24); line([x+20,G-24],[x+20,G]);
+      c.beginPath(); c.moveTo(x,G-38); c.lineTo(x+31,G-38); c.lineTo(x+33,G-29);
+      for(let k=0;k<5;k++) c.arc(x+33-3.5-k*7,G-29,3.5,0,Math.PI);
+      c.closePath(); c.stroke(); for(let k=1;k<5;k++) line([x+k*6.2,G-38],[x-2+k*7,G-29]); }
+  });
+
+  // Gateway
+  const g=W/2;
+  for(const d of [-1,1]) shape(false,()=>{ c.rect(g+d*60-9,G-66,18,66); },()=>{ box(g+d*60-5,G-58,10,50); });
+  shape(false,()=>{ c.moveTo(g-51,G); c.lineTo(g-51,G-80); c.lineTo(g+51,G-80); c.lineTo(g+51,G); c.lineTo(g+34,G); c.lineTo(g+34,G-30); c.arc(g,G-30,34,0,Math.PI,true); c.lineTo(g-34,G); c.closePath(); },()=>{
+    c.beginPath(); c.arc(g,G-30,39,Math.PI,0); c.stroke(); line([g-39,G-30],[g-39,G]); line([g+39,G-30],[g+39,G]); line([g-51,G-73],[g+51,G-73]); });
+  shape(false,()=>c.rect(g-56,G-85,112,5));
+  for(const x of [-60,60]) shape(false,()=>{ c.moveTo(g+x-7,G-66); c.arc(g+x,G-66,7,Math.PI,0); c.closePath(); },()=>line([g+x,G-73],[g+x,G-79]));
+  shape(false,()=>{ c.moveTo(g-14,G-85); c.bezierCurveTo(g-17,G-97,g-4,G-99,g,G-105); c.bezierCurveTo(g+4,G-99,g+17,G-97,g+14,G-85); c.closePath(); },()=>line([g,G-105],[g,G-112]));
+  c.strokeStyle='#fff'; c.lineWidth=.6; line([g-12,G],[g-3,G-32]); line([g+12,G],[g+3,G-32]);
+
+  // Villa
+  const v=type==='Villa', vx=420;
+  shape(v,()=>{ c.rect(vx,G-32,66,32); });
+  shape(v,()=>{ c.rect(vx+14,G-60,52,28); });
+  shape(v,()=>{ c.rect(vx+9,G-65,61,5); });
+  shape(v,()=>{ c.rect(vx-4,G-36,74,4); },()=>{
+    box(vx+22,G-54,15,18); line([vx+29.5,G-54],[vx+29.5,G-36]); box(vx+44,G-54,15,10);
+    box(vx+7,G-24,22,14); line([vx+18,G-24],[vx+18,G-10]); box(vx+40,G-25,13,25); });
+  c.strokeStyle='#fff'; c.lineWidth=.8; line([vx-2,G-45],[vx+14,G-45]); for(let k=0;k<4;k++) line([vx-1+k*4.6,G-45],[vx-1+k*4.6,G-36]);   // balcony railing
+
+  // Plot, with a location pin
+  const p=type==='Plot', px=496;
+  shape(p,()=>{ c.moveTo(px,G); c.lineTo(px+9,G-20); c.lineTo(px+37,G-20); c.lineTo(px+46,G); c.closePath(); },()=>{ line([px+23,G],[px+23,G-20]); line([px+5,G-11],[px+41,G-11]); });
+  shape(p,()=>{ c.moveTo(px+23,G-24); c.bezierCurveTo(px+20,G-33,px+13,G-36,px+13,G-43); c.arc(px+23,G-43,10,Math.PI,0); c.bezierCurveTo(px+33,G-36,px+26,G-33,px+23,G-24); c.closePath(); },()=>{ c.beginPath(); c.arc(px+23,G-43,3.4,0,7); c.stroke(); });
+
+  c.strokeStyle='#fff'; c.lineWidth=1.2; line([0,G],[W,G]);
+}
+
+// Icons for the infographic, each centred on (x,y) in a 40pt box
+const ICONS = {
+  plan(c,x,y){ c.strokeRect(x-18,y-18,36,36); c.fillRect(x-15,y-15,12,12); c.strokeRect(x+3,y-15,12,12); c.strokeRect(x-15,y+3,12,12); c.beginPath(); c.arc(x+9,y+9,6,0,7); c.stroke(); },
+  home(c,x,y){ c.beginPath(); c.moveTo(x-20,y-1); c.lineTo(x,y-18); c.lineTo(x+20,y-1); c.moveTo(x-15,y-5); c.lineTo(x-15,y+18); c.lineTo(x+15,y+18); c.lineTo(x+15,y-5); c.stroke(); c.fillRect(x-4.5,y+4,9,14); },
+  road(c,x,y){ c.beginPath(); c.moveTo(x-19,y+18); c.lineTo(x-5,y-18); c.lineTo(x+5,y-18); c.lineTo(x+19,y+18); c.closePath(); c.fill(); c.fillStyle='#fff'; [[11,1.8,6],[1,1.4,5],[-8,1,4]].forEach(([dy,w,h])=>c.fillRect(x-w/2,y+dy-h/2,w,h)); }
+};
+
+/** Draws the letter; returns each text run so the PDF can carry a searchable layer. */
+function drawLetter(canvas, scale, d, k=1){
+  canvas.width = Math.round(W*scale); canvas.height = Math.round(H*scale);
+  const c = canvas.getContext('2d'), runs = [];
+  c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+  c.textBaseline='alphabetic'; c.lineJoin='round';
+  const rect=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
+  const put=(s,x,y,size,{font=BODY,weight=400,color=TEXT,align='left',max=0}={})=>{
+    c.font=`${weight} ${size}px ${font}`;
+    while(max && size>6 && c.measureText(s).width>max){ size-=.5; c.font=`${weight} ${size}px ${font}`; }
+    const w=c.measureText(s).width, left=align==='right'?x-w:align==='center'?x-w/2:x;
+    c.fillStyle=color; c.fillText(s,left,y); runs.push({s,x:left,y,size,w});
+  };
+  const wrap=(s,size,width,weight=400,font=BODY)=>{
+    c.font=`${weight} ${size}px ${font}`; const out=[]; let line='';
+    for(let word of s.split(' ')){
+      if(c.measureText(line?line+' '+word:word).width<=width){ line=line?line+' '+word:word; continue; }
+      if(line) out.push(line);
+      while(c.measureText(word).width>width){ let n=word.length; while(c.measureText(word.slice(0,n)).width>width) n--; out.push(word.slice(0,n)); word=word.slice(n); }
+      line=word;
+    }
+    out.push(line); return out;
+  };
+
+  // Header
+  const HERO=226;
+  rect(0,0,W,H,'#fff'); rect(0,0,W,HERO,NAVY);
+  c.save(); c.translate(M,28); c.scale(.8,.8); c.fillStyle='#fff';
+  for(const p of LOGO) c.fill(new Path2D(p)); c.restore();
+  drawScene(c,HERO-12,d.type);
+  put('Krishna Grand',W-M,58,31,{font:HEAD,color:'#fff',align:'right'});
+  put('Agra\u2013Gwalior Road, Agra',W-M,76,10,{color:'#d5dcea',align:'right'});
+
+  let y=HERO+32;
+  put(longDate(d.date),W-M,y,10,{color:MUTED,align:'right'});
+  y+=8; put('A warm welcome',M,y,27,{font:HEAD,color:NAVY});
+  y+=32*k;
+  for(const l of wrap(`Dear ${d.customer||'[Customer name]'},`,11.5,W-2*M,600)){ put(l,M,y,11.5,{weight:600,color:NAVY}); y+=16; }
+  y+=6*k;
+  const para=s=>{ for(const l of wrap(s,10.5,W-2*M)){ put(l,M,y,10.5); y+=16.5*k; } y+=7*k; };
+  const ps=paragraphs(d);
+  para(ps[0]); para(ps[1]);
+
+  // Infographic
+  y+=2; rect(M,y,W-2*M,.75,NAVY); y+=22;
+  put('Krishna Grand at a glance',W/2,y,14,{font:HEAD,color:NAVY,align:'center'});
+  const col=(W-2*M)/GLANCE.length, top=y+14;
+  GLANCE.forEach(([icon,fact,note],i)=>{ const x=M+col*(i+.5);
+    if(i) rect(M+col*i,top+4,.6,82,LINE);
+    c.fillStyle=c.strokeStyle=NAVY; c.lineWidth=1.3; ICONS[icon](c,x,top+22);
+    put(fact,x,top+61,15,{font:HEAD,color:NAVY,align:'center',max:col-12});
+    wrap(note,8.5,col-16).forEach((l,n)=>put(l,x,top+74+n*11,8.5,{color:MUTED,align:'center'})); });
+  y=top+98; rect(M,y,W-2*M,.75,NAVY); y+=25*k;
+  ps.slice(2).forEach(para);
+
+  // Signature, with room to sign by hand
+  y+=5*k; put('Warm regards,',M,y,10.5);
+  y+=42; rect(M,y,190,.75,NAVY);
+  y+=19; put(d.signer||'[Undersigned name]',M,y,16,{font:HEAD,color:NAVY,max:W-2*M});
+  if(d.role){ y+=14; put(d.role,M,y,10,{max:W-2*M}); }
+  y+=14; put('For Omni Infra Heights',M,y,10,{color:MUTED});
+  if(y>H-46 && k>.7) return drawLetter(canvas,scale,d,k-.08);   // tighten spacing to stay on one page
+
+  rect(0,H-32,W,32,NAVY);
+  put('Omni Infra Heights',M,H-12.5,9,{weight:600,color:'#fff'});
+  put('Krishna Grand, Agra\u2013Gwalior Road, Agra',W-M,H-12.5,9,{color:'#d5dcea',align:'right'});
+  return {runs,bottom:y,k};
+}
+
+async function buildPdf(d){
+  const canvas=document.createElement('canvas');
+  const {runs}=drawLetter(canvas,300/72,d);
+  const w=canvas.width,h=canvas.height, px=canvas.getContext('2d').getImageData(0,0,w,h).data;
+  let img,filter;
+  if('CompressionStream' in window){                // lossless
+    const rgb=new Uint8Array(w*h*3);
+    for(let i=0,j=0;i<px.length;i+=4){ rgb[j++]=px[i]; rgb[j++]=px[i+1]; rgb[j++]=px[i+2]; }
+    img=new Uint8Array(await new Response(new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+    filter='FlateDecode';
+  } else {
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.95));
+    img=new Uint8Array(await blob.arrayBuffer()); filter='DCTDecode';
+  }
+  const enc=s=>Uint8Array.from(s,ch=>ch.charCodeAt(0)&255);
+  const m=document.createElement('canvas').getContext('2d');
+  let ops=`q ${W} 0 0 ${H} 0 0 cm /Im Do Q\nBT 3 Tr\n`;   // mode 3 = invisible, searchable text
+  for(const r of runs){
+    const s=r.s.replace(/\u2013/g,'-').replace(/\u2019/g,"'").replace(/[^\x20-\x7e\xa0-\xff]/g,'');
+    if(!s.trim()) continue;
+    m.font=`${r.size}px Helvetica,Arial`;
+    const tz=100*r.w/m.measureText(s).width;
+    ops+=`/F ${r.size} Tf ${tz.toFixed(2)} Tz 1 0 0 1 ${r.x.toFixed(2)} ${(H-r.y).toFixed(2)} Tm (${s.replace(/[\\()]/g,'\\$&')}) Tj\n`;
+  }
+  ops+='ET';
+  const title='FEFF'+[...`Welcome Letter - ${d.customer}`].map(ch=>[...Array(ch.length).keys()].map(i=>ch.charCodeAt(i).toString(16).padStart(4,'0')).join('')).join('');
+  const objs=[
+    ['<</Type/Catalog/Pages 2 0 R>>'],
+    ['<</Type/Pages/Kids[3 0 R]/Count 1>>'],
+    [`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</Im 5 0 R>>/Font<</F 6 0 R>>>>/Contents 4 0 R>>`],
+    [`<</Length ${ops.length}>>`,enc(ops)],
+    [`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/${filter}/Length ${img.length}>>`,img],
+    ['<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>'],
+    [`<</Title<${title}>/Author(Omni Infra Heights)>>`]
+  ];
+  const parts=[], offs=[]; let pos=0;
+  const add=b=>{ if(typeof b==='string') b=enc(b); parts.push(b); pos+=b.length; };
+  add('%PDF-1.4\n%\xe2\xe3\xcf\xd3\n');
+  objs.forEach(([dict,stream],i)=>{ offs.push(pos); add(`${i+1} 0 obj\n${dict}\n`);
+    if(stream){ add('stream\n'); add(stream); add('\nendstream\n'); } add('endobj\n'); });
+  const xref=pos;
+  add(`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+
+      `trailer\n<</Size ${objs.length+1}/Root 1 0 R/Info 7 0 R>>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+
+const fileName = d => `Welcome-Letter-${d.type}-${d.number}-${d.customer}`.replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-|-$/g,'')+'.pdf';
+
+function refresh(){
+  const d=values();
+  $('number-label').textContent = d.type ? `${d.type} number` : 'Number';
+  drawLetter($('preview'),2.5,d);
+  $('preview').setAttribute('aria-label',`Letter preview: Dear ${d.customer||'customer'}, ${paragraphs(d).join(' ')} Signed ${d.signer||'(no name yet)'}`);
+}
+function setError(f,msg){ $(f+'-err').textContent=msg; msg?$(f).setAttribute('aria-invalid','true'):$(f).removeAttribute('aria-invalid'); }
+
+const fontsReady = Promise.race([
+  Promise.all(['400 20px Marcellus','400 12px "Albert Sans"','600 12px "Albert Sans"'].map(f=>document.fonts.load(f))).catch(()=>{}),
+  new Promise(r=>setTimeout(r,4000))
+]);
+
+for(const f of FIELDS) $(f).addEventListener('input',()=>{
+  if(REQUIRED[f] && $(f).value.trim()) setError(f,'');
+  $('status').textContent=''; refresh();
+  if(SAVED.includes(f)) try{ localStorage.setItem('kg-'+f,$(f).value) }catch{}
+});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=values(), missing=Object.keys(REQUIRED).filter(f=>!d[f]);
+  for(const f in REQUIRED) setError(f,missing.includes(f)?REQUIRED[f]:'');
+  if(missing.length){ $('status').textContent=''; $(missing[0]).focus(); return; }
+  const b=$('download'); b.disabled=true; $('status').textContent='Preparing PDF\u2026';
+  try{
+    await fontsReady;
+    const url=URL.createObjectURL(await buildPdf(d)), a=document.createElement('a');
+    a.href=url; a.download=fileName(d); document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    $('status').textContent=`PDF ready: ${a.download}`;
+  }catch(err){ console.error(err); $('status').textContent='The PDF could not be created. Please try again, or use an up-to-date Chrome, Edge or Safari.'; }
+  b.disabled=false;
+});
+
+const now=new Date();
+$('date').value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+try{ for(const f of SAVED) $(f).value=localStorage.getItem('kg-'+f)||''; }catch{}
+refresh(); fontsReady.then(refresh); document.fonts.addEventListener?.('loadingdone',refresh);
+</script>
+</body>
+</html>
