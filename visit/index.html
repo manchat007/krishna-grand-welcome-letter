@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Site visit letter</title>
-<meta name="claude:search" content="A site visit thank-you letter maker for Krishna Grand by Omni Infra. The sales team enters the visitor's name, phone number and visit date, can add a price quote with area, base price, PLC and discount, and sees a branded letter with the township's features update live. The letter can be shared with the customer, downloaded as a PDF or sent as a WhatsApp message. Orange letterhead with a line-drawn township gate. Also a customer follow-up or visitor letter generator.">
+<meta name="claude:search" content="A site visit thank-you letter maker for Krishna Grand by Omni Infra. The sales team enters the visitor's name, phone number and visit date, can add a cost sheet for a plot (size, base price, PLC, discount) or a villa (price, discount), and sees a branded letter with the township's features update live. The letter can be shared with the customer, downloaded as a PDF or sent as a WhatsApp message. Orange letterhead with a line-drawn township gate. Also a customer follow-up or visitor letter generator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Marcellus&display=swap">
 <style>
@@ -50,17 +50,20 @@ aside{background:var(--desk);padding:clamp(16px,3vw,36px)}
 <label for="visit">Date of visit<input id="visit" type="date"></label>
 <label class="c w" for="fam"><input id="fam" type="checkbox">Family came along</label>
 </fieldset>
-<fieldset><legend>Quotation</legend>
-<button id="addq" class="w" type="button" aria-expanded="false" aria-controls="qbox">+ Add quotation</button><input id="quote" type="checkbox" hidden>
+<fieldset><legend>Cost sheet</legend>
+<button id="addq" class="w" type="button" aria-expanded="false" aria-controls="qbox">+ Add cost sheet</button><input id="quote" type="checkbox" hidden>
 <div id="qbox" class="w" hidden>
-<label for="plot">Plot number<input id="plot" type="text" maxlength="20" placeholder="e.g. B-27"></label>
-<label for="area">Plot size in sq yd<input id="area" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 100"></label>
-<label for="base">Base price, ₹ per sq yd<input id="base" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 22000"></label>
-<label for="pos">Plot position<select id="pos"><option value="0">Regular, no PLC</option><option value="10">Park facing, 10%</option><option value="10 ">Corner, 10%</option><option value="15">Park facing and corner, 15%</option><option value="x">Other PLC</option></select></label>
-<label for="plc">PLC, % of plot price<input id="plc" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></label>
+<label class="w" for="kind">Property type<select id="kind"><option value="plot">Plot</option><option value="villa">Villa</option></select></label>
+<label class="v" for="vno" hidden>Villa number<input id="vno" type="text" maxlength="20" placeholder="e.g. V-12"></label>
+<label class="v" for="vprice" hidden>Villa price, ₹<input id="vprice" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 6200000"></label>
+<label class="p" for="plot">Plot number<input id="plot" type="text" maxlength="20" placeholder="e.g. B-27"></label>
+<label class="p" for="area">Plot size in sq yd<input id="area" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 100"></label>
+<label class="p" for="base">Base price, ₹ per sq yd<input id="base" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 22000"></label>
+<label class="p" for="pos">Plot position<select id="pos"><option value="0">Regular, no PLC</option><option value="10">Park facing, 10%</option><option value="10 ">Corner, 10%</option><option value="15">Park facing and corner, 15%</option><option value="x">Other PLC</option></select></label>
+<label class="p" for="plc">PLC, % of plot price<input id="plc" type="number" inputmode="decimal" min="0" max="100" step="any" value="0"></label>
 <label for="disc">Discount (optional)<input id="disc" type="number" inputmode="decimal" min="0" step="any" placeholder="Leave blank if none"></label>
 <label for="dunit">Discount in<select id="dunit"><option value="rs">₹ per sq yd</option><option value="pct">% of base price</option></select></label>
-<p id="qsum" class="w" role="status"></p><button id="delq" class="w" type="button">Remove quotation</button></div>
+<p id="qsum" class="w" role="status"></p><button id="delq" class="w" type="button">Remove cost sheet</button></div>
 </fieldset>
 <fieldset><legend>Assured gifts</legend>
 <label class="c" for="gift"><input id="gift" type="checkbox" checked>Mention the gifts</label>
@@ -523,9 +526,9 @@ function drawLetter(d,q){
   line(L,y,L+W,y,O,.3);y+=quoted?7.3:8;
   if(quoted){
     const rh=6.5,rows=q.quote.rows,money=n=>'₹'+n.toLocaleString('en-IN');
-    t('Quotation',C,y,15,'Title',H,'center');y+=2.6;
+    t('Cost Sheet',C,y,15,'Title',H,'center');y+=2.6;
     rows.forEach(([a,b],i)=>{t(a,L+3,y+4.6,11);t(b,L+W-3,y+4.6,11,'BodyB',INK,'right');y+=rh;if(i<rows.length-1)line(L,y,L+W,y,RULE,.2)});
-    d.setFillColor('#ffe9d6');d.rect(L,y,W,8.6,'F');t(`Total price${q.quote.save?` (you save ${money(q.quote.save)})`:''}`,L+3,y+5.9,12,'BodyB',H);t(q.quote.total===null?'-':money(q.quote.total),L+W-3,y+6,13.5,'BodyB',H,'right');y+=8.6;
+    d.setFillColor('#ffe9d6');d.rect(L,y,W,8.6,'F');t(`${q.quote.label}${q.quote.save?` (you save ${money(q.quote.save)})`:''}`,L+3,y+5.9,12,'BodyB',H);t(q.quote.total===null?'-':money(q.quote.total),L+W-3,y+6,13.5,'BodyB',H,'right');y+=8.6;
     y+=q.gifts?7.6:4.5;
   }
   if(q.gifts){
@@ -537,7 +540,7 @@ function drawLetter(d,q){
   y+=tight?.5:q.gifts||quoted?2:6;t('Warm regards,',L,y);y+=tight?9:quoted?11:q.gifts?14:18;line(L,y,L+66,y,O,.3);y+=quoted?5.8:6.5;
   if(q.rep){t(q.rep,L,y,14.5,'Title',H);y+=5}
   t('Omni Infra Heights',L,y,11.5,q.rep?'Body':'BodyB');
-  if(quoted)t(`Quotation as on ${q.today}, subject to availability.`,L+W,y,9.5,'Body',MUT,'right');
+  if(quoted)t(`Prices as on ${q.today}, subject to availability.`,L+W,y,9.5,'Body',MUT,'right');
   self.LETTER_END=y;d.setFillColor(O);d.rect(0,285,210,12,'F');t('70552 99999',L,292.6,11.5,'BodyB','#ffffff');t('www.omniinfraheights.com',L+W,292.6,11.5,'Body','#ffffff','right');
 }
 function letterPdf(q){
@@ -573,15 +576,26 @@ const digits=()=>$('mobile').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)
 const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN'),num=n=>n.toLocaleString('en-IN',{maximumFractionDigits:2});
 // Plot cost = (base price - discount) x size. PLC = its % of the plot cost. Total = plot cost + PLC.
 function quote(){
-  const v=i=>+$(i).value||0,area=v('area'),base=v('base'),plc=v('plc'),d=v('disc'),pct=$('dunit').value==='pct';
   if(!$('quote').checked)return{};
-  const blank={rows:[['Plot number and size','-'],['Base price','-'],['Plot cost','-'],['PLC','-']],total:null};
-  if([area,base,plc,d].some(x=>x<0))return{...blank,err:'Plot and price values cannot be negative.'};
-  if(!area||!base)return{...blank,err:'Enter the plot size and base price for the quotation.'};
-  const off=pct?base*d/100:d;if(off>=base)return{...blank,err:'The discount must be less than the base price.'};
+  return $('kind').value==='villa'?villaCost():plotCost();
+}
+function villaCost(){
+  const price=+$('vprice').value||0,d=+$('disc').value||0,pct=$('dunit').value==='pct',no=clean($('vno').value);
+  const blank={rows:[['Villa number',no||'-'],['Villa price',price>0?rs(price):'-'],['Net discount','-']],total:null,label:'Net price'};
+  if(price<0||d<0)return{...blank,at:price<0?'vprice':'disc',err:'The villa price and discount cannot be negative.'};
+  if(!price)return{...blank,at:'vprice',err:'Enter the villa price for the cost sheet.'};
+  const off=Math.round(pct?price*d/100:d);if(off>=price)return{...blank,at:'disc',err:'The discount must be less than the villa price.'};
+  return{total:Math.round(price)-off,label:'Net price',rows:[['Property',no?`Villa number ${no}`:'Villa'],['Villa price',rs(price)],...(off?[['Net discount'+(pct?` (${num(d)}%)`:''),`- ${rs(off)}`]]:[])]};
+}
+function plotCost(){
+  const v=i=>+$(i).value||0,area=v('area'),base=v('base'),plc=v('plc'),d=v('disc'),pct=$('dunit').value==='pct';
+  const blank={rows:[['Plot number and size','-'],['Base price','-'],['Plot cost','-'],['PLC','-']],total:null,label:'Total price'};
+  if([area,base,plc,d].some(x=>x<0))return{...blank,at:[['area',area],['base',base],['plc',plc]].find(x=>x[1]<0)?.[0]||'disc',err:'Plot and price values cannot be negative.'};
+  if(!area||!base)return{...blank,at:area?'base':'area',err:'Enter the plot size and base price for the cost sheet.'};
+  const off=pct?base*d/100:d;if(off>=base)return{...blank,at:'disc',err:'The discount must be less than the base price.'};
   const net=base-off,cost=Math.round(net*area),pa=Math.round(net*plc/100*area),total=cost+pa,save=Math.round((base+base*plc/100)*area)-total,plot=clean($('plot').value);
   const pos={'10':'park facing','10 ':'corner','15':'park facing and corner'}[$('pos').value],by=n=>`₹${num(n)} x ${num(area)} sq yd`;
-  return{total,pa,save,rows:[[plot?`Plot number ${plot}`:'Plot size',`${num(area)} sq yd`],['Base price',`₹${num(base)} per sq yd`],
+  return{total,pa,save,label:'Total price',rows:[[plot?`Plot number ${plot}`:'Plot size',`${num(area)} sq yd`],['Base price',`₹${num(base)} per sq yd`],
     ...(off?[['Discount',`₹${num(off)} per sq yd${pct?` (${num(d)}%)`:''}`]]:[]),
     [`Plot cost (${by(net)})`,rs(cost)],
     ...(plc?[[`PLC ${num(plc)}%${pos?`, ${pos}`:''} (${by(net*plc/100)})`,rs(pa)]]:[])]};
@@ -594,7 +608,7 @@ function data(){
 function message(q){
   return[`Dear ${q.to},`,'',`Thank you for visiting Krishna Grand, Agra${q.visit?` on ${q.visit}`:''}. It was a pleasure to meet you${q.fam?' and your family':''}.`,
     '','Krishna Grand at a glance:',...FEATURES.map(f=>`- ${f[0]}: ${f[1]}`),
-    ...(q.quote.rows&&!q.quote.err?['','Quotation:',...q.quote.rows.map(r=>`${r[0]}: ${r[1]}`),`Total price: ${rs(q.quote.total)}`,...(q.quote.save?[`You save: ${rs(q.quote.save)}`]:[])]:[]),
+    ...(q.quote.rows&&!q.quote.err?['','Cost sheet:',...q.quote.rows.map(r=>`${r[0]}: ${r[1]}`),`${q.quote.label}: ${rs(q.quote.total)}`,...(q.quote.save?[`You save: ${rs(q.quote.save)}`]:[])]:[]),
     ...(q.gifts?['',`Assured gifts on booking${q.last?`, only until ${q.last}`:''}: ${GIFTS.join(', ')}.`]:[]),
     '',`To visit again or for any questions, please call or WhatsApp ${q.phone}.`,'','Warm regards,',...(q.rep?[q.rep]:[]),'Omni Infra Heights'].join('\n');
 }
@@ -604,13 +618,14 @@ async function draw(){
   $('wa').href=`https://wa.me/${n.length===10?'91'+n:''}?text=${encodeURIComponent(m)}`;
   const odd=['name','rep'].some(i=>/[^\x00-\x7f\u20b9\u2013\u2014\u2018\u2019\u201c\u201d]/.test($(i).value));
   $('msg').textContent=odd?'Please type in English letters. Other scripts cannot be printed in the letter.':$('mobile').value&&n.length!==10?'The phone number should have 10 digits.':q.expired?'The gift offer date has passed, so gifts are left out of the letter.':'';
-  $('qbox').hidden=!$('quote').checked;$('addq').hidden=$('quote').checked;$('addq').setAttribute('aria-expanded',$('quote').checked);$('qsum').textContent=q.quote.err||(q.quote.rows?`${q.quote.pa?`PLC: ${rs(q.quote.pa)}. `:''}Total price: ${rs(q.quote.total)}${q.quote.save?`. Customer saves ${rs(q.quote.save)}.`:''}`:'');
+  const villa=$('kind').value==='villa';for(const e of document.querySelectorAll('#qbox .p'))e.hidden=villa;for(const e of document.querySelectorAll('#qbox .v'))e.hidden=!villa;$('dunit').options[0].text=villa?'₹':'₹ per sq yd';$('dunit').options[1].text=villa?'% of villa price':'% of base price';$('qbox').hidden=!$('quote').checked;$('addq').hidden=$('quote').checked;$('addq').setAttribute('aria-expanded',$('quote').checked);$('qsum').textContent=q.quote.err||(q.quote.rows?`${q.quote.pa?`PLC: ${rs(q.quote.pa)}. `:''}${q.quote.label}: ${rs(q.quote.total)}${q.quote.save?`. Customer saves ${rs(q.quote.save)}.`:''}`:'');
   if(self.VISIT_ASSETS)$('prev').src=await letterImage(q);
 }
 const later=()=>{clearTimeout(timer);timer=setTimeout(draw,200)};
 $('form').addEventListener('submit',e=>e.preventDefault());
-$('addq').addEventListener('click',()=>{$('quote').click();draw();$('plot').focus()});
-$('delq').addEventListener('click',()=>{for(const i of['plot','area','base','disc'])$(i).value='';$('plc').value=0;$('pos').value='0';$('quote').click();draw();$('addq').focus()});
+$('addq').addEventListener('click',()=>{$('quote').click();draw();$('kind').focus()});
+$('delq').addEventListener('click',()=>{for(const i of['plot','area','base','vno','vprice','disc'])$(i).value='';$('plc').value=0;$('pos').value='0';$('quote').click();draw();$('addq').focus()});
+$('kind').addEventListener('change',()=>{$('disc').value='';draw()});
 $('pos').addEventListener('change',()=>{if($('pos').value!=='x')$('plc').value=+$('pos').value;else $('plc').focus();later()});
 $('plc').addEventListener('input',()=>{if(+$('pos').value!==+$('plc').value)$('pos').value='x'});
 $('form').addEventListener('input',e=>{if(['rep','phone'].includes(e.target.id))keep.set(e.target.id,e.target.value);later()});
@@ -620,7 +635,7 @@ else if(!/claude/.test(location.hostname))ready((filename,data)=>{const a=docume
 $('pdf').addEventListener('click',async()=>{
   const q=data(),show=t=>{$('msg').textContent=t};
   if(!q.name){show('Enter the customer name first.');$('name').focus();return}
-  if(q.quote.err){show(q.quote.err);$(+$('area').value?'base':'area').focus();return}
+  if(q.quote.err){show(q.quote.err);$(q.quote.at).focus();return}
   if(!save){await draw();$('prev').scrollIntoView({block:'start'});show('Press and hold the letter to save or share it.');return}
   if(!self.jspdf||!self.VISIT_ASSETS){show('Still loading. Try again in a few seconds.');return}
   try{await save(`Krishna Grand visit - ${q.name.replace(/[^\w -]/g,'')}.pdf`,letterPdf(q).output('blob'));show('Letter saved. You can now send it to the customer.')}
@@ -631,7 +646,7 @@ const hosted=!self.claude&&!/claude/.test(location.hostname);$('share').hidden=!
 $('share').addEventListener('click',async()=>{
   const q=data(),show=t=>{$('msg').textContent=t};
   if(!q.name){show('Enter the customer name first.');$('name').focus();return}
-  if(q.quote.err){show(q.quote.err);$(+$('area').value?'base':'area').focus();return}
+  if(q.quote.err){show(q.quote.err);$(q.quote.at).focus();return}
   if(!self.jspdf||!self.VISIT_ASSETS){show('Still loading. Try again in a few seconds.');return}
   const file=`Krishna Grand visit - ${q.name.replace(/[^\w -]/g,'')}.pdf`,blob=letterPdf(q).output('blob'),f=new File([blob],file,{type:'application/pdf'});
   if(navigator.canShare?.({files:[f]})){
@@ -642,7 +657,7 @@ $('share').addEventListener('click',async()=>{
   $('wa').click();show('The PDF is in your downloads. Attach it in the WhatsApp chat that opened.');
 });
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message(data()));$('msg').textContent='Message copied.'}catch{$('msg').textContent='Your browser blocked copying. Use Open WhatsApp message.'}});
-$('new').addEventListener('click',()=>{for(const i of['name','mobile','plot','area','base','disc'])$(i).value='';$('fam').checked=$('quote').checked=false;$('plc').value=0;$('pos').value='0';$('visit').value=iso(new Date());draw();$('name').focus()});
+$('new').addEventListener('click',()=>{for(const i of['name','mobile','plot','area','base','vno','vprice','disc'])$(i).value='';$('fam').checked=$('quote').checked=false;$('plc').value=0;$('pos').value='0';$('visit').value=iso(new Date());draw();$('name').focus()});
 $('wa').addEventListener('click',e=>{const x=quote();if(x.err){e.preventDefault();$('msg').textContent=x.err}});
 addEventListener('load',draw);draw();
 }</script>
