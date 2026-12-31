@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Site visit letter</title>
-<meta name="claude:search" content="A site visit thank-you letter maker for Krishna Grand by Omni Infra. The sales team enters the visitor's name, phone number and visit date, can add a cost sheet for a plot (size, base price, PLC, discount) or a villa (price, discount), and can add a special offer with assured gifts, and sees a branded letter with the township's features update live. The letter can be shared with the customer, downloaded as a PDF or sent as a WhatsApp message. Orange letterhead with a line-drawn township gate. Also a customer follow-up or visitor letter generator.">
+<meta name="claude:search" content="A site visit thank-you letter maker for Krishna Grand by Omni Infra. The sales team enters the visitor's name and visit date, can add a cost sheet for a plot (size, base price, PLC, discount) or a villa (price, discount), and can add a special offer with assured gifts, and sees a branded letter with the township's features update live. The letter can be shared with the customer, downloaded as a PDF or sent as a WhatsApp message. Orange letterhead with a line-drawn township gate. Also a customer follow-up or visitor letter generator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Marcellus&display=swap">
 <style>
@@ -46,9 +46,8 @@ aside{background:var(--desk);padding:clamp(16px,3vw,36px)}
 <form id="form" autocomplete="off">
 <fieldset><legend>Visitor</legend>
 <div class="nm w"><label for="ttl">Title<select id="ttl"><option>Mr.</option><option>Ms.</option><option>Mrs.</option><option>Dr.</option></select></label><label for="name">Customer name<input id="name" type="text" maxlength="50" placeholder="Full name in English"></label></div>
-<label for="mobile">Phone number<input id="mobile" type="tel" inputmode="tel" maxlength="16" placeholder="10 digits"></label>
 <label for="visit">Date of visit<input id="visit" type="date"></label>
-<label class="c w" for="fam"><input id="fam" type="checkbox">Family came along</label>
+<label class="c" for="fam"><input id="fam" type="checkbox">Family came along</label>
 </fieldset>
 <fieldset><legend>Cost sheet</legend>
 <button id="addq" class="w" type="button" aria-expanded="false" aria-controls="qbox">+ Add cost sheet</button><input id="quote" type="checkbox" hidden>
@@ -73,7 +72,7 @@ aside{background:var(--desk);padding:clamp(16px,3vw,36px)}
 <button id="delo" type="button">Remove offer</button></div>
 </fieldset>
 <fieldset><legend>From</legend>
-<label for="rep">Your name<input id="rep" type="text" maxlength="40" placeholder="Sales person"></label>
+<label for="rep">Your name<select id="rep"><option value="">Select name</option><option>Anjali</option><option>Gunjan</option><option>Kamini</option><option>Prerna</option><option>Roshni</option><option>Ayushi</option></select></label>
 <label for="phone">Your phone number<input id="phone" type="tel" maxlength="16" value="70552 99999"></label>
 </fieldset>
 <div class="act"><button id="share" type="button" hidden>Share letter with customer</button><button id="pdf" type="button">Save letter</button><a id="wa" class="wa" target="_blank" rel="noopener" href="https://wa.me/">Open WhatsApp message</a><button id="copy" type="button">Copy message</button><button id="new" type="button" class="w">Start a new letter</button></div>
@@ -513,7 +512,7 @@ function drawLetter(d,q){
   d.addImage(A.band,'PNG',0,0,210,77.07);
   t('Krishna Grand',L+W,17.5,29,'Title','#ffffff','right');t('Agra-Gwalior Road, Agra',L+W,24.3,11,'Body','#ffffff','right');
   t('Thank you for visiting',L,91.5,27,'Title',H);t(q.today,L+W,90.5,11,'Body',MUT,'right');
-  t(`Dear ${q.to},`,L,102.5,12.5,'BodyB',H);if(q.mobile)t(q.mobile,L+W,102.5,11,'Body',MUT,'right');
+  t(`Dear ${q.to},`,L,102.5,12.5,'BodyB',H);
   const quoted=!!q.quote?.rows,tight=quoted&&q.gifts;
   let y=para(`Thank you for visiting Krishna Grand${q.visit?` on ${q.visit}`:''}. It was a pleasure to show you${q.fam?' and your family':''} around the township, and we hope you could picture your life here.`,110.5);
   y+=q.gifts||quoted?0:5;line(L,y,L+W,y,O,.3);y+=8;
@@ -574,11 +573,10 @@ async function letterImage(q){
 <script>{
 const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const keep={get(k){try{return localStorage.getItem('kgv-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('kgv-'+k,v)}catch{}}};
-for(const i of['rep','phone'])if(keep.get(i))$(i).value=keep.get(i);
+for(const i of['rep','phone'])if(keep.get(i)){$(i).value=keep.get(i);if($(i).selectedIndex===-1)$(i).value=''}
 $('visit').value=iso(new Date());
 const clean=s=>s.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/[^\x20-\x7e\u20b9]/g,' ').replace(/ +/g,' ').trim();
 const day=v=>{if(!v)return'';const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})};
-const digits=()=>$('mobile').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
 const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN'),num=n=>n.toLocaleString('en-IN',{maximumFractionDigits:2});
 // Plot cost = (base price - discount) x size. PLC = its % of the plot cost. Total = plot cost + PLC.
 function quote(){
@@ -607,8 +605,8 @@ function plotCost(){
     ...(plc?[[`PLC ${num(plc)}%${pos?`, ${pos}`:''} (${by(net*plc/100)})`,rs(pa)]]:[])]};
 }
 function data(){
-  const name=clean($('name').value),n=digits(),today=iso(new Date()),picked=[0,1,2,3,4].filter(i=>$('g'+i).checked),otext=clean($('otext').value),offer=$('offer').checked&&(otext||picked.length)?{text:otext,picked}:null;
-  return{quote:quote(),to:name?`${$('ttl').value} ${name}`:'Sir/Madam',name,mobile:n.length===10?`+91 ${n.slice(0,5)} ${n.slice(5)}`:clean($('mobile').value),visit:day($('visit').value),fam:$('fam').checked,
+  const name=clean($('name').value),today=iso(new Date()),picked=[0,1,2,3,4].filter(i=>$('g'+i).checked),otext=clean($('otext').value),offer=$('offer').checked&&(otext||picked.length)?{text:otext,picked}:null;
+  return{quote:quote(),to:name?`${$('ttl').value} ${name}`:'Sir/Madam',name,visit:day($('visit').value),fam:$('fam').checked,
     rep:clean($('rep').value),phone:clean($('phone').value)||'70552 99999',today:day(today),offer,gifts:!!offer};
 }
 function message(q){
@@ -620,10 +618,10 @@ function message(q){
 }
 let timer=0,save=null;
 async function draw(){
-  const q=data(),n=digits();if(!self.FEATURES)return;const m=message(q);
-  $('wa').href=`https://wa.me/${n.length===10?'91'+n:''}?text=${encodeURIComponent(m)}`;
-  const odd=['name','rep','otext'].some(i=>/[^\x00-\x7f\u20b9\u2013\u2014\u2018\u2019\u201c\u201d]/.test($(i).value));
-  $('msg').textContent=odd?'Please type in English letters. Other scripts cannot be printed in the letter.':$('mobile').value&&n.length!==10?'The phone number should have 10 digits.':$('offer').checked&&!q.offer?'Type an offer or tick a gift, otherwise the offer is left out of the letter.':'';
+  const q=data();if(!self.FEATURES)return;const m=message(q);
+  $('wa').href=`https://wa.me/?text=${encodeURIComponent(m)}`;
+  const odd=['name','otext'].some(i=>/[^\x00-\x7f\u20b9\u2013\u2014\u2018\u2019\u201c\u201d]/.test($(i).value));
+  $('msg').textContent=odd?'Please type in English letters. Other scripts cannot be printed in the letter.':$('offer').checked&&!q.offer?'Type an offer or tick a gift, otherwise the offer is left out of the letter.':'';
   const villa=$('kind').value==='villa';for(const e of document.querySelectorAll('#qbox .p'))e.hidden=villa;for(const e of document.querySelectorAll('#qbox .v'))e.hidden=!villa;$('dunit').options[0].text=villa?'₹':'₹ per sq yd';$('dunit').options[1].text=villa?'% of villa price':'% of base price';  $('obox').hidden=!$('offer').checked;$('addo').hidden=$('offer').checked;$('addo').setAttribute('aria-expanded',$('offer').checked);$('qbox').hidden=!$('quote').checked;$('addq').hidden=$('quote').checked;$('addq').setAttribute('aria-expanded',$('quote').checked);$('qsum').textContent=q.quote.err||(q.quote.rows?`${q.quote.pa?`PLC: ${rs(q.quote.pa)}. `:''}${q.quote.label}: ${rs(q.quote.total)}${q.quote.save?`. Customer saves ${rs(q.quote.save)}.`:''}`:'');
   if(self.VISIT_ASSETS)$('prev').src=await letterImage(q);
 }
@@ -662,10 +660,10 @@ $('share').addEventListener('click',async()=>{
     catch(e){if(e?.name==='AbortError')return}
   }
   save(file,blob);clearTimeout(timer);await draw();
-  $('wa').click();show('The PDF is in your downloads. Attach it in the WhatsApp chat that opened.');
+  $('wa').click();show('The PDF is in your downloads. Choose the customer in WhatsApp and attach it there.');
 });
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message(data()));$('msg').textContent='Message copied.'}catch{$('msg').textContent='Your browser blocked copying. Use Open WhatsApp message.'}});
-$('new').addEventListener('click',()=>{for(const i of['name','mobile','plot','area','base','vno','vprice','disc'])$(i).value='';$('fam').checked=$('quote').checked=false;$('plc').value=0;$('pos').value='0';$('visit').value=iso(new Date());draw();$('name').focus()});
+$('new').addEventListener('click',()=>{for(const i of['name','plot','area','base','vno','vprice','disc'])$(i).value='';$('fam').checked=$('quote').checked=false;$('plc').value=0;$('pos').value='0';$('visit').value=iso(new Date());draw();$('name').focus()});
 $('wa').addEventListener('click',e=>{const x=quote();if(x.err){e.preventDefault();$('msg').textContent=x.err}});
 addEventListener('load',draw);draw();
 }</script>
